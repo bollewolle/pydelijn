@@ -10,7 +10,7 @@ from .exceptions import (
 )
 from .models import Line, Passage, Stop
 
-__version__ = "2.0.1"
+__version__ = "2.1.0"
 
 __all__ = [
     "DeLijnAuthError",

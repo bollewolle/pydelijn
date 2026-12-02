@@ -75,6 +75,10 @@ async def test_get_passages_happy_path_and_caching(
             assert passage.line.colour_back_hex == "#006464"
             assert passage.line.colour_front_border_hex == "#FFFFFF"
             assert passage.line.colour_back_border_hex == "#000000"
+            assert passage.line.colour_front_code == "WI"
+            assert passage.line.colour_back_code == "BLGR"
+            assert passage.line.colour_front_border_code == "WI"
+            assert passage.line.colour_back_border_code == "ZW"
 
             assert passage.direction == "HEEN"
             assert passage.destination == "GENT STATION"

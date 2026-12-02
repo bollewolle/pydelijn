@@ -22,7 +22,7 @@ class Stop:
 
 @dataclass(frozen=True, slots=True)
 class Line:
-    """A De Lijn line ("lijn"), including its display colours."""
+    """A De Lijn line ("lijn"), including its display colours and colour codes."""
 
     entity_number: str
     number: str
@@ -33,6 +33,10 @@ class Line:
     colour_front_border_hex: str | None = None
     colour_back_hex: str | None = None
     colour_back_border_hex: str | None = None
+    colour_front_code: str | None = None
+    colour_front_border_code: str | None = None
+    colour_back_code: str | None = None
+    colour_back_border_code: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

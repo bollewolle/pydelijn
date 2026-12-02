@@ -147,3 +147,33 @@ async def test_line_lookup_404_returns_minimal_line(
     assert line.colour_front_border_hex is None
     assert line.colour_back_hex is None
     assert line.colour_back_border_hex is None
+    assert line.colour_front_code is None
+    assert line.colour_front_border_code is None
+    assert line.colour_back_code is None
+    assert line.colour_back_border_code is None
+
+
+async def test_colour_code_without_hex_in_colour_map(
+    halte_realtime: dict[str, Any],
+    lijn: dict[str, Any],
+    lijnkleuren: dict[str, Any],
+) -> None:
+    """A colour code missing from the colour map is kept, with its hex as None."""
+    with aioresponses() as mocked:
+        mocked.get(REALTIME_URL, payload=halte_realtime)
+        mocked.get(LIJN_URL, payload=lijn)
+        mocked.get(LIJNKLEUREN_URL, payload=lijnkleuren)
+        mocked.get(KLEUREN_URL, payload={"kleuren": []})
+
+        async with DeLijnClient("fake-key") as client:
+            passages = await client.get_passages(STOP)
+
+    line = passages[0].line
+    assert line.colour_front_code == "WI"
+    assert line.colour_front_border_code == "WI"
+    assert line.colour_back_code == "BLGR"
+    assert line.colour_back_border_code == "ZW"
+    assert line.colour_front_hex is None
+    assert line.colour_front_border_hex is None
+    assert line.colour_back_hex is None
+    assert line.colour_back_border_hex is None

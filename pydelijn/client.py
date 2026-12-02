@@ -132,6 +132,14 @@ def _hex_for(
     return hex_value if hex_value.startswith("#") else f"#{hex_value}"
 
 
+def _code_for(colour_code: dict[str, Any] | None) -> str | None:
+    """Return the colour code from a ``{"code": ...}`` reference, if present."""
+    if not colour_code:
+        return None
+    code = colour_code.get("code")
+    return str(code) if code is not None else None
+
+
 class DeLijnClient:
     """Async client for the De Lijn open data APIs.
 
@@ -377,6 +385,10 @@ class DeLijnClient:
             colour_back_border_hex=_hex_for(
                 colour_codes.get("achtergrondRand"), colour_map
             ),
+            colour_front_code=_code_for(colour_codes.get("voorgrond")),
+            colour_front_border_code=_code_for(colour_codes.get("voorgrondRand")),
+            colour_back_code=_code_for(colour_codes.get("achtergrond")),
+            colour_back_border_code=_code_for(colour_codes.get("achtergrondRand")),
         )
 
     async def _get_colour_map(self) -> dict[str, str]:
